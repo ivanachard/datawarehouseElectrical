@@ -1,0 +1,16 @@
+# Serveur PostgreSQL du projet (le dossier du projet est visible sous /projet)
+services:
+  db:
+    image: postgres:16
+    container_name: conso_elec_db
+    environment:
+      POSTGRES_USER: projet
+      POSTGRES_PASSWORD: projet
+      POSTGRES_DB: conso_elec
+    ports:
+      - "5433:5432"        # 5433 pour ne pas gêner le serveur du cours (5432)
+    volumes:
+      - ./:/projet:ro      # les scripts et les données, en lecture seule
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
